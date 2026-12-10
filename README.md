@@ -32,3 +32,25 @@ Manish
 
 ## Conclusion
 This project makes contact management simple and user-friendly using Python programming.
+## 📸 Application Preview
+
+The Contact Book Management System provides a simple graphical interface for managing contacts.
+
+## Main Operations
+1. Add Contact
+2. View Contacts
+3. Search Contact
+4. Update Contact
+5. Delete Contact
+
+## Future Enhancements
+- Login and registration
+- Email address storage
+- Improved GUI design
+- Export contacts to CSV
+
+## Project Status
+Completed – Basic GUI version.
+
+## Developer
+Manish
