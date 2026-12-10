@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Book Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #aaa;
+        }
+
+        h1 {
+            text-align: center;
+            color: #154360;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #aaa;
+            border-radius: 7px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px 2px;
+            border: none;
+            border-radius: 6px;
+            background: #2874a6;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #154360;
+        }
+
+        .contact {
+            background: #eaf2f8;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        .delete {
+            background: #e74c3c;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📒 Contact Book</h1>
+    <p style="text-align:center">Contact Book Management System</p>
+
+    <input id="name" placeholder="Enter Contact Name">
+    <input id="phone" placeholder="Enter Phone Number">
+
+    <button onclick="addContact()">Add Contact</button>
+    <button onclick="searchContact()">Search</button>
+
+    <input id="search" placeholder="Search contacts..."
+           oninput="showContacts()">
+
+    <h3>My Contacts</h3>
+    <div id="contactList"></div>
+
+</div>
+
+<script>
+    let contacts = JSON.parse(
+        localStorage.getItem("contacts") || "[]"
+    );
+
+    function save() {
+        localStorage.setItem(
+            "contacts",
+            JSON.stringify(contacts)
+        );
+    }
+
+    function addContact() {
+        let name = document.getElementById("name").value.trim();
+        let phone = document.getElementById("phone").value.trim();
+
+        if (!name || !phone) {
+            alert("Please enter all details!");
+            return;
+        }
+
+        if (!/^\d{10}$/.test(phone)) {
+            alert("Enter a valid 10-digit phone number!");
+            return;
+        }
+
+        contacts.push({name, phone});
+        save();
+        clearFields();
+        showContacts();
+        alert("Contact Added Successfully!");
+    }
+
+    function showContacts() {
+        let list = document.getElementById("contactList");
+        let search = document.getElementById("search").value.toLowerCase();
+
+        list.innerHTML = "";
+
+        contacts.forEach((c, i) => {
+            if (c.name.toLowerCase().includes(search)) {
+                list.innerHTML += `
+                    <div class="contact">
+                        <b>${escapeHTML(c.name)}</b><br>
+                        📞 ${escapeHTML(c.phone)}<br>
+                        <button onclick="editContact(${i})">Edit</button>
+                        <button class="delete"
+                        onclick="deleteContact(${i})">Delete</button>
+                    </div>
+                `;
+            }
+        });
+    }
+
+    function searchContact() {
+        showContacts();
+    }
+
+    function editContact(i) {
+        let phone = prompt("Enter new phone number:", contacts[i].phone);
+
+        if (phone === null) return;
+
+        if (!/^\d{10}$/.test(phone.trim())) {
+            alert("Enter a valid 10-digit phone number!");
+            return;
+        }
+
+        contacts[i].phone = phone.trim();
+        save();
+        showContacts();
+    }
+
+    function deleteContact(i) {
+        if (confirm("Delete this contact?")) {
+            contacts.splice(i, 1);
+            save();
+            showContacts();
+        }
+    }
+
+    function clearFields() {
+        document.getElementById("name").value = "";
+        document.getElementById("phone").value = "";
+    }
+
+    function escapeHTML(value) {
+        return value.replace(/[&<>"']/g, ch => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[ch]);
+    }
+
+    showContacts();
+</script>
+
+</body>
+</html>
